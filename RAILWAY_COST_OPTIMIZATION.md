@@ -148,3 +148,26 @@ Actual savings require Railway memory metrics after deploying the Dockerfile cha
 - Virtual-thread and Hikari changes require database and WebSocket load testing.
 - `open-in-view=false` requires lazy-loading endpoint testing.
 - Production `ddl-auto=validate` requires the database schema to match entities exactly.
+
+## Deployment 403 Health-Check Fix
+
+The Railway 403 retries indicated that the health check reached the application but was blocked by Spring Security.
+
+Changed:
+
+- `SecurityConfig` now permits `/api/health`, `/health`, `/actuator/**`, and `/api/actuator/**` for unauthenticated GET requests.
+- `railway.json` now uses `/api/health` instead of `/api/actuator/health`.
+- `Dockerfile` now checks `/api/health`.
+- Railway health-check timeout was raised to 300 seconds for Java startup.
+
+Verify after redeploy:
+
+```text
+https://YOUR-RAILWAY-DOMAIN/api/health
+```
+
+Expected result: HTTP 200 with:
+
+```json
+{"status":"UP","message":"Application is running"}
+```

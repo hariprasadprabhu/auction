@@ -4,7 +4,8 @@
     "builder": "dockerfile"
   },
   "deploy": {
-    "healthcheckPath": "/api/actuator/health",
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 300,
     "restartPolicyMaxRetries": 5,
     "restartPolicyWindowMs": 60000
   }

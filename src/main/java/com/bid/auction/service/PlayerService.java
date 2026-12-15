@@ -9,7 +9,6 @@ import com.bid.auction.enums.PlayerStatus;
 import com.bid.auction.exception.ResourceNotFoundException;
 import com.bid.auction.repository.PlayerRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,6 +69,7 @@ public class PlayerService {
     }
 
     // ── List (auth) ───────────────────────────────────────────────────────────
+    @Transactional(readOnly = true)
     public List<PlayerResponse> getAllByTournament(Long tournamentId, String status, User user) {
         tournamentService.findAndVerifyOwner(tournamentId, user);
         List<Player> players;
@@ -266,12 +266,9 @@ public class PlayerService {
     @Transactional(timeout = 60)
     public Map<String, Object> approveAll(Long tournamentId, List<Long> playerIds, User user) {
         tournamentService.findAndVerifyOwner(tournamentId, user);
-        Tournament tournament = tournamentService.findById(tournamentId);
-        
-        List<Player> playersToApprove = playerRepository.findAll().stream()
-                .filter(p -> playerIds.contains(p.getId()))
-                .filter(p -> p.getTournament().getId().equals(tournamentId))
-                .toList();
+
+        List<Player> playersToApprove =
+                playerRepository.findByTournamentIdAndIdIn(tournamentId, playerIds);
         
         if (playersToApprove.isEmpty()) {
             return Map.of(
@@ -297,12 +294,9 @@ public class PlayerService {
     @Transactional(timeout = 60)
     public Map<String, Object> rejectAll(Long tournamentId, List<Long> playerIds, User user) {
         tournamentService.findAndVerifyOwner(tournamentId, user);
-        Tournament tournament = tournamentService.findById(tournamentId);
         
-        List<Player> playersToReject = playerRepository.findAll().stream()
-                .filter(p -> playerIds.contains(p.getId()))
-                .filter(p -> p.getTournament().getId().equals(tournamentId))
-                .toList();
+        List<Player> playersToReject =
+                playerRepository.findByTournamentIdAndIdIn(tournamentId, playerIds);
         
         if (playersToReject.isEmpty()) {
             return Map.of(

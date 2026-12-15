@@ -25,5 +25,7 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("UPDATE Player p SET p.status = :status WHERE p.id IN :ids")
     void updateStatusByIds(@Param("ids") List<Long> ids, @Param("status") PlayerStatus status);
+
+    List<Player> findByTournamentIdAndIdIn(Long tournamentId, List<Long> ids);
 }
 

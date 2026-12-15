@@ -6,13 +6,16 @@ server:
     enabled: true
     min-response-size: 1024
   tomcat:
-    max-threads: 200
-    min-spare-threads: 10
-    accept-count: 100
+    max-threads: 100
+    min-spare-threads: 5
+    accept-count: 50
 
 spring:
   application:
     name: auction
+  threads:
+    virtual:
+      enabled: true
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
@@ -24,9 +27,9 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       # Connection pool sizing for better resilience
-      maximum-pool-size: 25
-      minimum-idle: 8
-      connection-timeout: 60000
+      maximum-pool-size: 15
+      minimum-idle: 3
+      connection-timeout: 10000
       idle-timeout: 300000
       max-lifetime: 1800000
       connection-test-query: SELECT 1
@@ -41,6 +44,7 @@ spring:
       prep-stmt-cache-sql-limit: 2048
 
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: ${JPA_HIBERNATE_DDL_AUTO:update}
     show-sql: ${JPA_SHOW_SQL:false}

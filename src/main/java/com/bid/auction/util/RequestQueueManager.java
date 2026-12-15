@@ -18,17 +18,17 @@ import java.util.concurrent.*;
 @Component
 public class RequestQueueManager {
 
-    @Value("${app.db.request-queue-size:1000}")
-    private int queueSize;
-
     @Value("${app.db.request-queue-timeout-seconds:30}")
     private int timeoutSeconds;
 
     private final BlockingQueue<RequestTask<?>> requestQueue;
+    private final int queueCapacity;
     private volatile boolean isActive = false;
 
-    public RequestQueueManager() {
-        this.requestQueue = new LinkedBlockingQueue<>(1000);
+    public RequestQueueManager(
+            @Value("${app.db.request-queue-size:1000}") int queueSize) {
+        this.queueCapacity = queueSize;
+        this.requestQueue = new LinkedBlockingQueue<>(queueSize);
     }
 
     /**
@@ -41,8 +41,8 @@ public class RequestQueueManager {
         CompletableFuture<T> future = new CompletableFuture<>();
 
         // Check if queue is full
-        if (requestQueue.size() >= queueSize * 0.9) {
-            log.warn("⚠️  Request queue at {}% capacity", (requestQueue.size() * 100) / queueSize);
+        if (requestQueue.size() >= requestQueue.remainingCapacity() * 0.9) {
+            log.warn("⚠️  Request queue at {}% capacity", (requestQueue.size() * 100) / requestQueue.remainingCapacity());
         }
 
         // Try to queue the request
@@ -79,7 +79,7 @@ public class RequestQueueManager {
      * Get queue utilization percentage
      */
     public double getQueueUtilization() {
-        return (double) requestQueue.size() / queueSize * 100;
+        return (double) requestQueue.size() / queueCapacity * 100;
     }
 
     /**
@@ -157,8 +157,8 @@ public class RequestQueueManager {
     public QueueStats getStats() {
         return new QueueStats(
             requestQueue.size(),
-            queueSize,
-            (double) requestQueue.size() / queueSize * 100,
+            queueCapacity,
+            (double) requestQueue.size() / queueCapacity * 100,
             isActive
         );
     }

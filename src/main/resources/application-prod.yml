@@ -1,8 +1,8 @@
 server:
   tomcat:
-    max-threads: 300
-    min-spare-threads: 20
-    accept-count: 150
+    max-threads: 100
+    min-spare-threads: 5
+    accept-count: 50
 
 spring:
   datasource:
@@ -12,9 +12,9 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       # Production-grade pool sizing
-      maximum-pool-size: 40
-      minimum-idle: 12
-      connection-timeout: 60000
+      maximum-pool-size: 15
+      minimum-idle: 3
+      connection-timeout: 10000
       idle-timeout: 300000
       max-lifetime: 1800000
       connection-init-sql: SELECT 1
@@ -31,7 +31,7 @@ spring:
   # Retry configuration for EntityManager initialization
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: false
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     properties:

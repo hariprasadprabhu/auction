@@ -44,7 +44,11 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Health check (for load balancers and health monitoring)
-                        .requestMatchers(HttpMethod.GET, "/health").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/health", "/api/health", "/api/health/**",
+                                "/actuator", "/actuator/**",
+                                "/api/actuator", "/api/actuator/**"
+                        ).permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()  // Allow CORS preflight OPTIONS requests
                         .requestMatchers("/ws", "/ws/**").permitAll()
                         // Swagger UI / OpenAPI docs

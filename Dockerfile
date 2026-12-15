@@ -36,7 +36,7 @@ ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:InitialRAMPercentage=25.0 -XX:MaxRAM
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
-    CMD wget -q -O /dev/null http://localhost:8080/api/actuator/health || exit 1
+    CMD wget -q -O /dev/null http://localhost:8080/api/health || exit 1
 
 # Run the application
 ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:InitialRAMPercentage=25.0", "-XX:MaxRAMPercentage=50.0", "-XX:MaxMetaspaceSize=192m", "-Xss256k", "-XX:+UseG1GC", "-XX:+UseStringDeduplication", "-XX:MaxGCPauseMillis=200", "-XX:+ExitOnOutOfMemoryError", "-jar", "app.jar"]

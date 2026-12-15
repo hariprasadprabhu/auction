@@ -35,10 +35,10 @@ public class ConnectionPoolResilienceManager {
     private static final int DEGRADED_THRESHOLD = 80; // 80% utilization
     
     /**
-     * Validate connection pool health every 15 seconds
+     * Validate connection pool health every 60 seconds
      * Performs test queries and detects stale connections
      */
-    @Scheduled(fixedDelay = 15000)
+    @Scheduled(fixedDelay = 60000)
     public void validateConnectionHealth() {
         if (!(dataSource instanceof HikariDataSource)) {
             return;

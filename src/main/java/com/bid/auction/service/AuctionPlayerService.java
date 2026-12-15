@@ -35,6 +35,7 @@ public class AuctionPlayerService {
     private final ApplicationEventPublisher eventPublisher;
 
     // ── List ──────────────────────────────────────────────────────────────────
+    @Transactional(readOnly = true)
     public List<AuctionPlayerResponse> getAllByTournament(Long tournamentId, User user) {
         // For public access, skip ownership verification
         return auctionPlayerRepository.findByTournamentIdOrderBySortOrder(tournamentId)

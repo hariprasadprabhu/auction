@@ -108,6 +108,7 @@ public class TeamPurseService {
     public TeamPurseResponse getPurse(Long teamId, Long tournamentId) {
         return toResponse(findByTeamAndTournament(teamId, tournamentId));
     }
+    @Transactional(readOnly = true)
     public List<TeamPurseResponse> getAllTeamPurses(Long tournamentId) {
         return teamPurseRepository.findByTournamentIdOrderByTeamNumber(tournamentId)
                 .stream().map(this::toResponse).toList();

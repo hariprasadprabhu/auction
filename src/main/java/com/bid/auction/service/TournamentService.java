@@ -35,6 +35,7 @@ public class TournamentService {
     private AuctionPlayerService auctionPlayerService;
 
     // ── List ──────────────────────────────────────────────────────────────────
+    @Transactional(readOnly = true)
     public List<TournamentResponse> getAll(User user) {
         return tournamentRepository.findByCreatedBy(user)
                 .stream().map(this::toResponse).toList();

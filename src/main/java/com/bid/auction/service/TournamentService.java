@@ -17,6 +17,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -38,6 +39,12 @@ public class TournamentService {
     @Transactional(readOnly = true)
     public List<TournamentResponse> getAll(User user) {
         return tournamentRepository.findByCreatedBy(user)
+                .stream().map(this::toResponse).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<TournamentResponse> getUpcoming() {
+        return tournamentRepository.findTop3ByDateGreaterThanEqualOrderByDateAscIdAsc(LocalDate.now())
                 .stream().map(this::toResponse).toList();
     }
 

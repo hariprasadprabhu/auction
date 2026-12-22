@@ -29,6 +29,11 @@ public class TournamentController {
         return ResponseEntity.ok(tournamentService.getAll(currentUser(auth)));
     }
 
+    @GetMapping("/upcoming")
+    public ResponseEntity<List<TournamentResponse>> getUpcoming() {
+        return ResponseEntity.ok(tournamentService.getUpcoming());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<TournamentResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(tournamentService.getPublicDetails(id));

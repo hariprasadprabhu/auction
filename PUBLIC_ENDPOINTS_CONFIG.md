@@ -3,6 +3,12 @@
 ## Summary
 The following endpoints have been configured to run without authentication:
 
+**GET `/api/tournaments/upcoming`** returns up to three tournaments whose auction
+date is today or later, ordered by date ascending and then ID ascending. Dates
+use the application server's local time zone. The response is a JSON array of
+the same tournament details returned by `/api/tournaments/{id}/public`; it is
+empty when no tournaments match.
+
 1. **GET** `/api/tournaments/{tournamentId}/owner-view`
 2. **GET** `/api/tournaments/{tournamentId}/auction-players`
 3. **GET** `/api/tournaments/{tournamentId}/team-purses`
